@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav class="navbar bg-1 fg-2 dark-blue">
+        <div class="container">
+          <a class="navbar-brand fs-xl" href="#">
+            <i class="fa-solid fa-kaaba color-logo"></i>
+            <span class="text-capitalize fg-white"
+              >product management system</span
+            >
+          </a>
+        </div>
+      </nav>
+      <div class="hero mt-9">
+        <div class="container gx-0 d-flex align-items-start column-gap-5">
+          <div class="form color-form w-50 rounded-7 p-6">
+            <div class="form-field mb-5">
+              <label for="productName" class="form-label fg-white"
+                >Product Name</label
+              >
+              <input
+                type="text"
+                class="form-control color-input p-4 fg-white"
+                id="productName"
+                placeholder="Enter the product name"
+              oninput="validation(this)"
+                />
+              <div class="form-text fg-4"></div>
+              <div id="validationName" class="invalid-feedback"></div>
+            </div>
+
+            <div class="form-field mb-5">
+              <label for="productPrice" class="form-label fg-white"
+                >Product Price</label
+              >
+              <input
+                type="number"
+                class="form-control color-input p-4 fg-white"
+                id="productPrice"
+                placeholder="Enter the product price"
+                 oninput="validation(this)"
+              />
+              <div class="form-text fg-4"></div>
+              <div id="validationPrice" class="invalid-feedback"></div>
+            </div>
+
+            <div class="form-field mb-5">
+              <label for="productCategory" class="form-label fg-white"
+                >Product Category</label
+              >
+              <input
+                type="text"
+                class="form-control color-input p-4 fg-white"
+                id="productCategory"
+                placeholder="Enter the product category"
+                 oninput="validation(this)"
+              />
+              <div class="form-text fg-4"></div>
+              <div id="validationCategory" class="invalid-feedback"></div>
+            </div>
+
+            <div class="form-field mb-5">
+              <label for="productDesc" class="form-label fg-white"
+                >Product Description</label
+              >
+              <textarea
+                class="form-control form-control-lg color-input p-4 fg-white"
+                id="productDesc"
+                placeholder="Enter the product description"
+                aria-label="Small textarea example"
+                style="resize: none"
+                 oninput="validation(this)"
+              ></textarea>
+
+              <div class="form-text fg-4"></div>
+              <div id="validationDesc" class="invalid-feedback"></div>
+            </div>
+
+            <div class="form-field mb-7">
+              <label for="productImage" class="form-label fg-white"
+                >Upload image</label
+              >
+              <input
+                class="form-control color-input p-4 input-uplad-file"
+                type="file"
+                id="productImage"
+                accept=".png , .jpg ,.jpeg"
+                onchange="validImage(this)"
+              />
+       <div id="validationImage" class="invalid-feedback"></div>
+
+            </div>
+
+            <button
+              class=" btn-solid d-block w-100 color-sumbit p-5 mb-5 fg-white d-flex gap-3 fs-lg "
+              id="btn-add"
+              onclick="addProduct()"
+              disabled
+            >
+              <i class="fa-regular fa-square-plus"></i>
+              <span> Submit Product </span>
+            </button>
+            <button
+              class="btn-solid d-block w-100 d-none bg-warning p-5 mb-5 fg-white d-flex gap-3 fs-lg"
+              id="btnupdate"
+              onclick="UpdateProduct()"
+            >
+              <i class="fa-regular fa-square-plus"></i>
+              <span> Update Product </span>
+            </button>
+            <button
+              class="btn-solid d-block w-100 p-5 color-delete-all fg-danger d-flex gap-3 fs-lg"
+           onclick="DeleteAll()"
+              >
+              <i class="fa-solid fa-trash"></i>
+              <span>Delete All Product</span>
+            </button>
+          </div>
+
+          <div
+            class="table-card color-form rounded-7 flex-grow-1 overflow-auto"
+          >
+            <input
+              type="text"
+              placeholder="Search by product name...."
+              class="fg-white w-50 color-input p-4 rounded-7 m-6"
+              id="search"
+              oninput="searchProduct(this)"
+            />
+
+            <table class="table customer-product table-hover mt-4 w-100 mb-0">
+              <thead>
+                <tr>
+                  <th scope="col" class="fg-white fg-opacity-80 p-5">#</th>
+                  <th scope="col" class="fg-white fg-opacity-80 p-5">Image</th>
+                  <th scope="col" class="fg-white fg-opacity-80 p-5">
+                    Product Name
+                  </th>
+                  <th scope="col" class="fg-white fg-opacity-80 p-5">
+                    Product Price
+                  </th>
+                  <th scope="col" class="fg-white fg-opacity-80 p-5">
+                    Product Category
+                  </th>
+                  <th scope="col" class="fg-white fg-opacity-80 p-5">
+                    Product Description
+                  </th>
+                  <th scope="col" class="fg-white fg-opacity-80 p-5">
+                    Actions
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="table-body">
+               <!--  <tr class="color-table">
+                  <th
+                    scope="row"
+                    class="fg-white fg-opacity-70 fw-semibold pt-6"
+                  >
+                    1
+                  </th>
+                  <td class="w-10">
+                    <img
+                      src="images/laptop1.jfif"
+                      class="w-100 rounded-3 d-block"
+                      alt=""
+                    />
+                  </td>
+                  <td class="fg-white fg-opacity-70 pt-6 fw-semibold">
+                    Lenovo ThinkPad
+                  </td>
+                  <td class="pt-6">
+                    <span
+                      class="bg-success bg-opacity-20 p-3 rounded-5 color-price fw-semibold"
+                      >90000</span
+                    >
+                  </td>
+                  <td class="pt-6">
+                    <span
+                      class="bg-primary bg-opacity-20 p-3 rounded-5 color-category fw-semibold"
+                      >laptop</span
+                    >
+                  </td>
+                  <td class="fg-white fg-opacity-70 pt-6 fw-semibold">
+                    very good
+                  </td>
+
+                  <td class="fg-white fg-opacity-70 pt-6 fw-semibold">
+                    <button
+                      class="pen-to-square p-2 rounded-5 text-center border-0"
+                    >
+                      <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+
+                    <button class="trash p-2 rounded-5 text-center border-0">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </td>
+                </tr> -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/index.js"></script>
+  </body>
+</html>

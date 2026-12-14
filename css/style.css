@@ -1,0 +1,55 @@
+body{
+    background-color: #020816;
+}
+.dark-blue{
+    background-color: #1d2637;
+}
+.color-logo{
+    color: #4188a9;
+}
+.color-form{
+    background-color: #1a2838;
+}
+.color-input{
+    background-color: #2b384b;
+    border: none;
+}
+.form-control {
+
+  color: white;
+}
+
+.color-sumbit{
+    background-color: #37b7f4;
+}
+.color-delete-all{
+    background-color: #1c2838;
+    border: 1px solid #8f8b8b;
+    color:#ba6c6d;
+}
+.w-10{
+    width: 10%;
+}
+
+.customer-product thead th{
+    background-color: #2f3c4f;
+}
+.table>:not(caption)>*>*{
+    background-color: #1c2838;
+}
+.table {
+    border-color: rgb(150, 147, 147);
+}
+.color-price{
+    color:#65d3a0;
+}
+.color-category{
+    color: #66add3;
+}
+.pen-to-square{
+    background-color: #f4b818;
+}
+.trash{
+
+    background-color: #d83b3d;
+}
