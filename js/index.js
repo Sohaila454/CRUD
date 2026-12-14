@@ -85,6 +85,11 @@ function ClearAfterWriting() {
   productCategory.classList.remove("is-invalid");
   productDesc.classList.remove("is-invalid");
   btnadd.disabled = true;
+  regex.productName.valid=false;
+  regex.productPrice.valid=false;
+  regex.productCategory.valid=false;
+  regex.productName.valid=false;
+  regex.productImage.valid=false;
 }
 
 function DisplayProduct(list) {
